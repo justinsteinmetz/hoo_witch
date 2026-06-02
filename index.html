@@ -8,25 +8,25 @@
   @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Klee+One:wght@400;600&display=swap');
 
   :root {
-    --bg: #1a0d2e;
-    --bg2: #120820;
-    --card: #261540;
-    --card-shadow: #0d0518;
-    --purple: #9b5de5;
-    --purple-light: #c89ef5;
-    --purple-dark: #6b2fa0;
-    --teal: #00f5d4;
-    --teal-dark: #00b89e;
-    --yellow: #ffe566;
-    --yellow-dark: #e5c200;
-    --rose: #f72585;
-    --rose-light: #ff70b0;
+    --bg: #fff0f7;
+    --bg2: #ffe4f0;
+    --card: #ffffff;
+    --card-shadow: #f5b8d8;
+    --pink: #ff6eb4;
+    --pink-light: #ffb3d9;
+    --pink-dark: #e0458f;
+    --mint: #6edfc8;
+    --mint-dark: #2bb89a;
+    --yellow: #ffe066;
+    --yellow-dark: #f5c400;
+    --lavender: #c9b3f5;
+    --lavender-dark: #8b6de0;
     --peach: #ffb085;
-    --text: #f0e8ff;
-    --muted: #9070b8;
-    --border: #3d2060;
-    --who-col: #00f5d4;
-    --which-col: #f72585;
+    --rose: #ff6eb4;
+    --rose-light: #ffb3d9;
+    --text: #3a2040;
+    --muted: #b08aaa;
+    --border: #f5c0de;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,9 +34,9 @@
   body {
     background: var(--bg);
     background-image:
-      radial-gradient(ellipse at 15% 10%, #2d0d5a 0%, transparent 45%),
-      radial-gradient(ellipse at 85% 85%, #0d1a3a 0%, transparent 45%),
-      radial-gradient(ellipse at 50% 50%, #1f0a38 0%, transparent 65%);
+      radial-gradient(circle at 10% 20%, #ffd6ec 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #d6f0ff 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #f0e6ff 0%, transparent 60%);
     color: var(--text);
     font-family: 'Nunito', sans-serif;
     min-height: 100vh;
@@ -46,30 +46,23 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🌙%3C/text%3E%3C/svg%3E") 12 12, auto;
   }
 
-  /* floating deco */
   body::before {
     content: '🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙 ✦ ⭑ 🌙';
     position: fixed;
-    top: 0; left: 0;
-    width: 100%;
+    top: 0; left: 0; width: 100%;
     font-size: 13px;
-    color: var(--purple-light);
+    color: var(--pink-light);
     letter-spacing: 8px;
     padding: 6px 0;
     text-align: center;
     background: var(--bg2);
-    border-bottom: 2px dashed var(--border);
+    border-bottom: 2px dashed var(--pink-light);
     z-index: 10;
     overflow: hidden;
     white-space: nowrap;
   }
 
-  header {
-    width: 100%;
-    max-width: 880px;
-    padding: 60px 24px 0;
-    text-align: center;
-  }
+  header { width: 100%; max-width: 880px; padding: 60px 24px 0; text-align: center; }
 
   h1 {
     font-family: 'Nunito', sans-serif;
@@ -77,695 +70,263 @@
     font-size: clamp(42px, 9vw, 80px);
     line-height: 1;
     letter-spacing: -0.01em;
-    background: linear-gradient(135deg, var(--rose) 0%, var(--purple-light) 50%, var(--teal) 100%);
+    background: linear-gradient(135deg, var(--pink-dark) 0%, var(--lavender-dark) 50%, var(--mint-dark) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    filter: drop-shadow(2px 3px 0px var(--purple-dark));
+    filter: drop-shadow(2px 3px 0px var(--pink-light));
   }
 
-  .head-deco {
-    font-size: clamp(28px, 5vw, 48px);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
+  .head-deco { font-size: clamp(28px, 5vw, 48px); line-height: 1; margin-bottom: 4px; }
 
   .subtitle {
     font-family: 'Klee One', cursive;
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    font-size: 13px; color: var(--muted); letter-spacing: 0.06em; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
   }
+  .subtitle-sep { color: var(--pink-light); }
 
-  .subtitle-sep { color: var(--purple-light); }
-
-  /* RULE STRIP */
   .rule-strip {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 20px;
-    padding: 16px 20px;
-    margin: 20px 24px 0;
-    max-width: 880px;
-    width: calc(100% - 48px);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 24px;
+    background: white; border: 2px solid var(--border); border-radius: 20px;
+    padding: 16px 20px; margin: 20px 24px 0; max-width: 880px; width: calc(100% - 48px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
     box-shadow: 4px 4px 0px var(--card-shadow);
   }
-
-  .rule-item {
-    font-size: 13px;
-    line-height: 1.55;
-    font-weight: 600;
-  }
-
+  .rule-item { font-size: 13px; line-height: 1.55; font-weight: 600; }
   .rule-item .pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 10px;
-    border-radius: 20px;
-    margin-right: 4px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 2px 10px; border-radius: 20px; margin-right: 4px;
+    letter-spacing: 0.05em; text-transform: uppercase;
   }
+  .pill-who  { background: var(--mint);     color: white; }
+  .pill-which{ background: var(--pink);     color: white; }
+  .pill-part { background: var(--lavender); color: white; }
+  .pill-why  { background: var(--yellow);   color: var(--text); }
+  .rule-item em { font-weight: 400; color: var(--muted); font-style: normal; }
+  .shrink-ex { text-decoration: line-through; color: var(--pink); }
 
-  .pill-who { background: var(--teal); color: #0a1a18; }
-  .pill-which { background: var(--rose); color: white; }
-  .pill-part { background: var(--purple); color: white; }
-  .pill-why { background: var(--yellow); color: #2a1a00; }
-
-  .rule-item em {
-    font-weight: 400;
-    color: var(--muted);
-    font-style: normal;
-  }
-
-  .shrink-ex {
-    text-decoration: line-through;
-    color: var(--rose);
-  }
-
-  /* TABS */
   .tabs {
-    display: flex;
-    gap: 6px;
-    margin: 24px 24px 0;
-    max-width: 880px;
-    width: calc(100% - 48px);
-    flex-wrap: wrap;
+    display: flex; gap: 6px; margin: 24px 24px 0;
+    max-width: 880px; width: calc(100% - 48px); flex-wrap: wrap;
   }
-
   .tab {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    padding: 8px 18px;
-    cursor: pointer;
-    color: var(--muted);
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 50px;
-    transition: all 0.2s;
-    box-shadow: 2px 2px 0px var(--card-shadow);
-    white-space: nowrap;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
+    letter-spacing: 0.04em; padding: 8px 18px; cursor: pointer;
+    color: var(--muted); background: white; border: 2px solid var(--border);
+    border-radius: 50px; transition: all 0.2s;
+    box-shadow: 2px 2px 0px var(--border); white-space: nowrap;
   }
-
   .tab:hover {
-    border-color: var(--purple);
-    color: var(--purple-light);
-    transform: translateY(-1px);
-    box-shadow: 3px 3px 0px var(--purple-dark);
+    border-color: var(--pink); color: var(--pink-dark);
+    transform: translateY(-1px); box-shadow: 3px 3px 0px var(--pink-light);
   }
-
   .tab.active {
-    background: var(--purple);
-    border-color: var(--purple-dark);
-    color: white;
-    box-shadow: 3px 3px 0px var(--purple-dark);
+    background: var(--pink); border-color: var(--pink-dark);
+    color: white; box-shadow: 3px 3px 0px var(--pink-dark);
   }
 
-  /* PANELS */
   .panel { display: none; width: 100%; max-width: 880px; padding: 20px 24px 60px; }
   .panel.active { display: block; animation: fadeUp 0.3s ease; }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
   .section-label {
-    font-family: 'Klee One', cursive;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-family: 'Klee One', cursive; font-size: 12px; color: var(--muted);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
   }
+  .section-label::before { content:'🌙'; color: var(--pink); font-size: 14px; }
 
-  .section-label::before {
-    content: '🌙';
-    color: var(--purple-light);
-    font-size: 14px;
-  }
-
-  /* CARD DECK */
-  .deck {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 14px;
-  }
+  .deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
 
   .reset-btn {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: white;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 2px 2px 0px var(--border);
-    margin-bottom: 20px;
-    display: inline-block;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
+    padding: 7px 18px; border-radius: 50px; border: 2px solid var(--border);
+    background: white; color: var(--muted); cursor: pointer; transition: all 0.2s;
+    box-shadow: 2px 2px 0px var(--border); margin-bottom: 20px; display: inline-block;
   }
-  .reset-btn:hover {
-    border-color: var(--teal-dark);
-    color: var(--teal);
-    box-shadow: 2px 2px 0px var(--teal-dark);
-  }
+  .reset-btn:hover { border-color: var(--mint-dark); color: var(--mint-dark); box-shadow: 2px 2px 0px var(--mint); }
 
   .card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    cursor: pointer;
-    transition: all 0.2s;
-    min-height: 130px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 3px 4px 0px var(--card-shadow);
-    position: relative;
-    overflow: hidden;
+    background: white; border: 2px solid var(--border); border-radius: 16px;
+    padding: 18px; cursor: pointer; transition: all 0.2s; min-height: 130px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 3px 4px 0px var(--card-shadow); position: relative; overflow: hidden;
   }
-
   .card::after {
-    content: '';
-    position: absolute;
-    top: -20px; right: -20px;
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    opacity: 0.12;
-    background: var(--purple);
-    transition: all 0.3s;
+    content:''; position: absolute; top:-20px; right:-20px;
+    width:60px; height:60px; border-radius:50%; opacity:0.08;
+    background: var(--pink); transition: all 0.3s;
   }
+  .card:hover { transform: translateY(-3px) rotate(-0.5deg); box-shadow: 5px 7px 0px var(--card-shadow); border-color: var(--pink-light); }
+  .card.revealed { border-color: var(--mint); box-shadow: 3px 4px 0px #a8edd9; background: #f5fffb; }
 
-  .card:hover {
-    transform: translateY(-3px) rotate(-0.5deg);
-    box-shadow: 5px 7px 0px var(--card-shadow);
-    border-color: var(--purple);
-  }
-
-  .card.revealed {
-    border-color: var(--teal-dark);
-    box-shadow: 3px 4px 0px #004030;
-    background: #0f2820;
-  }
-
-  .card-number {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--purple-light);
-    letter-spacing: 0.1em;
-    margin-bottom: 6px;
-    opacity: 0.6;
-  }
-
-  .card-front {
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 700;
-    color: var(--text);
-    flex: 1;
-  }
+  .card-number { font-size: 10px; font-weight: 700; color: var(--pink-light); letter-spacing: 0.1em; margin-bottom: 6px; opacity: 0.7; }
+  .card-front { font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--text); flex: 1; }
 
   .card-tag {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 20px;
-    margin-top: 8px;
-    align-self: flex-start;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    display: inline-block; padding: 2px 10px; border-radius: 20px; margin-top: 8px; align-self: flex-start;
   }
-
-  .tag-who { background: #0a2a24; color: var(--teal); border: 1px solid var(--teal-dark); }
-  .tag-which { background: #2a0a18; color: var(--rose-light); border: 1px solid var(--rose); }
+  .tag-who   { background: #d8f8f0; color: var(--mint-dark); }
+  .tag-which { background: #ffe4f2; color: var(--pink-dark); }
 
   .card-back {
-    display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 2px dashed #1a4030;
-    font-size: 12px;
-    color: var(--teal);
-    font-weight: 700;
-    line-height: 1.5;
+    display: none; margin-top: 10px; padding-top: 10px;
+    border-top: 2px dashed #d0f0e8; font-size: 12px;
+    color: var(--mint-dark); font-weight: 700; line-height: 1.5;
   }
-
   .card.revealed .card-back { display: block; }
-
-  .tap-hint {
-    font-size: 10px;
-    color: var(--purple-light);
-    font-weight: 600;
-    margin-top: 6px;
-    opacity: 0.6;
-  }
+  .tap-hint { font-size: 10px; color: var(--pink-light); font-weight: 600; margin-top: 6px; }
   .card.revealed .tap-hint { display: none; }
 
-  /* DEBATE ROUNDS */
   .round {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
-    box-shadow: 3px 4px 0px var(--card-shadow);
-    transition: transform 0.2s;
+    background: white; border: 2px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-bottom: 14px; box-shadow: 3px 4px 0px var(--card-shadow); transition: transform 0.2s;
   }
-
   .round:hover { transform: translateX(3px); }
-
-  .round-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 12px;
+  .round-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+  .round-num {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 36px; line-height: 1;
+    min-width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    color: white; box-shadow: 2px 2px 0px var(--pink-dark); flex-shrink: 0;
+  }
+  .round-title { font-size: 15px; font-weight: 800; line-height: 1.35; color: var(--text); padding-top: 4px; }
+  .round-prompt { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; font-weight: 600; }
+  .round-task {
+    font-size: 12px; font-weight: 700; color: var(--mint-dark);
+    padding: 10px 14px; background: #edfaf5; border-radius: 10px; border-left: 3px solid var(--mint);
   }
 
-  .round-num {
+  .builder-zone {
+    background: white; border: 2px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-bottom: 14px; box-shadow: 3px 4px 0px var(--card-shadow);
+  }
+  .stem { font-size: 15px; font-weight: 700; line-height: 1.55; margin-bottom: 6px; color: var(--text); }
+  .blank {
+    display: inline-block; min-width: 60px; border-bottom: 3px solid var(--pink);
+    color: var(--pink-dark); font-weight: 800; padding: 0 6px; text-align: center;
+    border-radius: 4px 4px 0 0; background: #fff0f7;
+  }
+  .options-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .opt-btn {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px;
+    padding: 7px 20px; border-radius: 50px; border: 2px solid var(--border);
+    background: white; color: var(--text); cursor: pointer; transition: all 0.15s;
+    box-shadow: 2px 2px 0px var(--border);
+  }
+  .opt-btn:hover { border-color: var(--pink); color: var(--pink-dark); transform: translateY(-1px); box-shadow: 2px 3px 0px var(--pink-light); }
+  .opt-btn.chosen-correct { border-color: var(--mint-dark); color: var(--mint-dark); background: #edfaf5; box-shadow: 2px 2px 0px #a8edd9; }
+  .opt-btn.chosen-wrong { border-color: #ff8ab0; color: #e0458f; background: #fff0f7; animation: wobble 0.4s ease; }
+
+  @keyframes wobble { 0%{transform:translateX(0)} 25%{transform:translateX(-5px) rotate(-2deg)} 75%{transform:translateX(5px) rotate(2deg)} 100%{transform:translateX(0)} }
+
+  .feedback { font-size: 12px; font-weight: 700; margin-top: 10px; display: none; padding: 6px 12px; border-radius: 8px; }
+  .feedback.show { display: inline-block; }
+  .feedback.correct { background: #edfaf5; color: var(--mint-dark); }
+  .feedback.wrong   { background: #fff0f7; color: var(--pink-dark); }
+
+  .discussion-note { margin-top: 14px; font-size: 12px; color: var(--muted); font-weight: 600; font-style: italic; padding-left: 12px; border-left: 3px solid var(--pink-light); }
+
+  .production-prompt { display: none; margin-top: 14px; background: #fffbe6; border: 2px solid var(--yellow-dark); border-radius: 12px; padding: 14px 16px; animation: fadeUp 0.3s ease; }
+  .production-prompt.show { display: block; }
+  .production-prompt .prod-q { font-size: 13px; font-weight: 800; color: #7a5500; margin-bottom: 10px; }
+  .production-prompt textarea {
+    width: 100%; min-height: 60px; border: 2px solid var(--yellow-dark); border-radius: 8px;
+    padding: 8px 10px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--text); background: white; resize: vertical; outline: none; transition: border-color 0.2s;
+  }
+  .production-prompt textarea:focus { border-color: var(--peach); }
+
+  .shrink-pair {
+    background: white; border: 2px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 12px; display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 14px; box-shadow: 3px 4px 0px var(--card-shadow);
+  }
+  .shrink-original { font-size: 13px; line-height: 1.55; font-weight: 600; color: var(--text); }
+  .shrink-original u { text-decoration-color: var(--pink); text-underline-offset: 3px; color: var(--pink-dark); }
+  .shrink-arrow { font-size: 22px; color: var(--pink-light); text-align: center; }
+  .shrink-answer-wrap { position: relative; }
+  .shrink-hint { font-size: 10px; font-weight: 700; color: var(--pink-light); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .shrink-hint.hidden { display: none; }
+  .shrink-answer {
+    font-size: 13px; font-weight: 700; color: var(--mint-dark); line-height: 1.55;
+    background: #edfaf5; padding: 12px; border-radius: 12px; border: 2px solid #c0edd9;
+    filter: blur(5px); cursor: pointer; transition: filter 0.35s; user-select: none;
+  }
+  .shrink-answer.revealed { filter: none; cursor: default; }
+
+  .timer-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .timer-btn {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
+    padding: 6px 16px; border-radius: 50px; border: 2px solid var(--border);
+    background: white; color: var(--muted); cursor: pointer; transition: all 0.15s;
+    box-shadow: 2px 2px 0px var(--border);
+  }
+  .timer-btn:hover { border-color: var(--peach); color: #d04800; box-shadow: 2px 2px 0px #ffc8a0; }
+  .timer-display { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 32px; color: var(--peach); min-width: 70px; line-height: 1; transition: color 0.3s; }
+  .timer-display.warn { color: var(--pink-dark); animation: pulse 0.8s infinite; }
+  .timer-display.done { color: var(--mint-dark); animation: none; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.15) rotate(2deg)} 100%{transform:scale(1)} }
+  .builder-zone.correct-flash { animation: pop 0.4s ease; border-color: var(--mint); }
+
+  .fixit-item { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 3px 4px 0px var(--card-shadow); }
+  .fixit-sentence { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 14px; line-height: 1.5; }
+  .fixit-error { color: var(--pink-dark); text-decoration: underline wavy var(--pink-dark); text-underline-offset: 4px; }
+  .fixit-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .fixit-btn {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px;
+    padding: 7px 18px; border-radius: 50px; border: 2px solid var(--border);
+    background: white; color: var(--text); cursor: pointer; transition: all 0.15s;
+    box-shadow: 2px 2px 0px var(--border);
+  }
+  .fixit-btn:hover { border-color: var(--pink); color: var(--pink-dark); transform: translateY(-1px); }
+  .fixit-btn.correct { border-color: var(--mint-dark); color: var(--mint-dark); background: #edfaf5; box-shadow: 2px 2px 0px #a8edd9; }
+  .fixit-btn.wrong   { border-color: #ff8ab0; color: #e0458f; background: #fff0f7; animation: wobble 0.4s ease; }
+  .fixit-explanation { display: none; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--mint-dark); background: #edfaf5; border-radius: 10px; padding: 10px 14px; border-left: 3px solid var(--mint); line-height: 1.6; }
+  .fixit-explanation.show { display: block; animation: fadeUp 0.3s ease; }
+
+  .how-to-box {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: 3px 3px 0px var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .how-to-step {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.45;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .how-to-num {
     font-family: 'Nunito', sans-serif;
     font-weight: 900;
-    font-size: 36px;
-    line-height: 1;
-    min-width: 44px;
-    height: 44px;
-    background: linear-gradient(135deg, var(--rose) 0%, var(--purple) 100%);
-    border-radius: 12px;
-    display: flex;
+    font-size: 11px;
+    background: var(--pink);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    box-shadow: 2px 2px 0px var(--purple-dark);
     flex-shrink: 0;
   }
 
-  .round-title {
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.35;
-    color: var(--text);
-    padding-top: 4px;
-  }
-
-  .round-prompt {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
-
-  .round-task {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--teal);
-    padding: 10px 14px;
-    background: #0a2020;
-    border-radius: 10px;
-    border-left: 3px solid var(--teal-dark);
-  }
-
-  /* BUILDER */
-  .builder-zone {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
-    box-shadow: 3px 4px 0px var(--card-shadow);
-  }
-
-  .stem {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.55;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-
-  .blank {
-    display: inline-block;
-    min-width: 60px;
-    border-bottom: 3px solid var(--purple);
-    color: var(--purple-light);
-    font-weight: 800;
-    padding: 0 6px;
-    text-align: center;
-    border-radius: 4px 4px 0 0;
-    background: #200a38;
-  }
-
-  .options-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .opt-btn {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 7px 20px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
-    box-shadow: 2px 2px 0px var(--card-shadow);
-  }
-
-  .opt-btn:hover {
-    border-color: var(--purple-light);
-    color: var(--purple-light);
-    transform: translateY(-1px);
-    box-shadow: 2px 3px 0px var(--purple-dark);
-  }
-
-  .opt-btn.chosen-correct {
-    border-color: var(--teal-dark);
-    color: var(--teal);
-    background: #0a2020;
-    box-shadow: 2px 2px 0px #003020;
-  }
-
-  .opt-btn.chosen-wrong {
-    border-color: var(--rose);
-    color: var(--rose-light);
-    background: #2a0a18;
-    animation: wobble 0.4s ease;
-  }
-
-  @keyframes wobble {
-    0%  { transform: translateX(0); }
-    25% { transform: translateX(-5px) rotate(-2deg); }
-    75% { transform: translateX(5px) rotate(2deg); }
-    100%{ transform: translateX(0); }
-  }
-
-  .feedback {
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 10px;
-    display: none;
-    padding: 6px 12px;
-    border-radius: 8px;
-  }
-  .feedback.show { display: inline-block; }
-  .feedback.correct { background: #0a2020; color: var(--teal); }
-  .feedback.wrong { background: #2a0a18; color: var(--rose-light); }
-
-  .discussion-note {
-    margin-top: 14px;
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    font-style: italic;
-    padding-left: 12px;
-    border-left: 3px solid var(--purple);
-  }
-
-  .production-prompt {
-    display: none;
-    margin-top: 14px;
-    background: #1a1000;
-    border: 2px solid var(--yellow-dark);
-    border-radius: 12px;
-    padding: 14px 16px;
-    animation: fadeUp 0.3s ease;
-  }
-
-  .production-prompt.show { display: block; }
-
-  .production-prompt .prod-q {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--yellow);
-    margin-bottom: 10px;
-  }
-
-  .production-prompt textarea {
-    width: 100%;
-    min-height: 60px;
-    border: 2px solid var(--yellow-dark);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    background: #0d0a00;
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .production-prompt textarea:focus { border-color: var(--yellow); }
-
-  /* SHRINK TOOL */
-  .shrink-pair {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 12px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 3px 4px 0px var(--card-shadow);
-  }
-
-  .shrink-original {
-    font-size: 13px;
-    line-height: 1.55;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .shrink-original u {
-    text-decoration-color: var(--rose);
-    text-underline-offset: 3px;
-    color: var(--rose-light);
-  }
-
-  .shrink-arrow {
-    font-size: 22px;
-    color: var(--purple-light);
-    text-align: center;
-    opacity: 0.6;
-  }
-
-  .shrink-answer-wrap { position: relative; }
-
-  .shrink-hint {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--purple-light);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-    opacity: 0.7;
-  }
-
-  .shrink-hint.hidden { display: none; }
-
-  .shrink-answer {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--teal);
-    line-height: 1.55;
-    background: #0a2020;
-    padding: 12px;
-    border-radius: 12px;
-    border: 2px solid var(--teal-dark);
-    filter: blur(5px);
-    cursor: pointer;
-    transition: filter 0.35s;
-    user-select: none;
-  }
-
-  .shrink-answer.revealed {
-    filter: none;
-    cursor: default;
-  }
-
-  /* TIMER */
-  .timer-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-
-  .timer-btn {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 6px 16px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-    box-shadow: 2px 2px 0px var(--card-shadow);
-  }
-
-  .timer-btn:hover {
-    border-color: var(--yellow-dark);
-    color: var(--yellow);
-    box-shadow: 2px 2px 0px #3a2800;
-  }
-
-  .timer-display {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 900;
-    font-size: 32px;
-    color: var(--yellow);
-    min-width: 70px;
-    line-height: 1;
-    transition: color 0.3s;
-  }
-
-  .timer-display.warn {
-    color: var(--rose);
-    animation: pulse 0.8s infinite;
-  }
-
-  .timer-display.done {
-    color: var(--teal);
-    animation: none;
-  }
-
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-  @keyframes pop {
-    0%   { transform: scale(1); }
-    50%  { transform: scale(1.15) rotate(2deg); }
-    100% { transform: scale(1); }
-  }
-
-  .builder-zone.correct-flash {
-    animation: pop 0.4s ease;
-    border-color: var(--teal-dark);
-  }
-
-  /* FIX IT */
-  .fixit-item {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
-    box-shadow: 3px 4px 0px var(--card-shadow);
-  }
-
-  .fixit-sentence {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 14px;
-    line-height: 1.5;
-  }
-
-  .fixit-error {
-    color: var(--rose-light);
-    text-decoration: underline wavy var(--rose);
-    text-underline-offset: 4px;
-  }
-
-  .fixit-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .fixit-btn {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
-    box-shadow: 2px 2px 0px var(--card-shadow);
-  }
-
-  .fixit-btn:hover {
-    border-color: var(--purple-light);
-    color: var(--purple-light);
-    transform: translateY(-1px);
-  }
-
-  .fixit-btn.correct {
-    border-color: var(--teal-dark);
-    color: var(--teal);
-    background: #0a2020;
-    box-shadow: 2px 2px 0px #003020;
-  }
-
-  .fixit-btn.wrong {
-    border-color: var(--rose);
-    color: var(--rose-light);
-    background: #2a0a18;
-    animation: wobble 0.4s ease;
-  }
-
-  .fixit-explanation {
-    display: none;
-    margin-top: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--teal);
-    background: #0a2020;
-    border-radius: 10px;
-    padding: 10px 14px;
-    border-left: 3px solid var(--teal-dark);
-    line-height: 1.6;
-  }
-
-  .fixit-explanation.show { display: block; animation: fadeUp 0.3s ease; }
-
-  .reset-btn {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 2px 2px 0px var(--card-shadow);
-    margin-bottom: 20px;
-    display: inline-block;
-  }
+  .how-to-step strong { color: var(--pink-dark); }
+  .how-to-step em { color: var(--mint-dark); font-style: normal; font-weight: 700; }
 
   @media (max-width: 600px) {
     .shrink-pair { grid-template-columns: 1fr; }
@@ -805,21 +366,26 @@
   </div>
   <div class="rule-item">
     <span class="pill pill-why">WHEN?</span> describing a visible or ongoing action<br>
-    <em>the dog sleeping on the sofa ✓ &nbsp;·&nbsp; the people waiting outside ✓</em>
+    <em>the dog sleeping on the sofa ✓ · the people waiting outside ✓</em>
   </div>
 </div>
 
 <div class="tabs" style="max-width:880px; width:calc(100% - 48px);">
   <div class="tab active" data-panel="describe" onclick="switchTab(event)">🌙 DESCRIBE IT</div>
-  <div class="tab" data-panel="debate" onclick="switchTab(event)">🔮 DEBATE ROUNDS</div>
-  <div class="tab" data-panel="shrink" onclick="switchTab(event)">✦ SHRINK IT ✦</div>
-  <div class="tab" data-panel="choose" onclick="switchTab(event)">⭑ CHOOSE</div>
-  <div class="tab" data-panel="fixit" onclick="switchTab(event)">💀 FIX IT</div>
+  <div class="tab" data-panel="debate"   onclick="switchTab(event)">🔮 DEBATE ROUNDS</div>
+  <div class="tab" data-panel="shrink"   onclick="switchTab(event)">✦ SHRINK IT ✦</div>
+  <div class="tab" data-panel="choose"   onclick="switchTab(event)">⭑ CHOOSE</div>
+  <div class="tab" data-panel="fixit"    onclick="switchTab(event)">💀 FIX IT</div>
 </div>
 
-<!-- PANEL 1 -->
 <div class="panel active" id="panel-describe">
   <p class="section-label">Describe the card using who / which — your partner guesses which card you mean</p>
+  <div class="how-to-box">
+    <div class="how-to-step"><span class="how-to-num">1</span> One person picks a card — <strong>don't show it.</strong></div>
+    <div class="how-to-step"><span class="how-to-num">2</span> Describe it using <strong>who</strong> or <strong>which</strong>. You must use one of them. No pointing, no mime.</div>
+    <div class="how-to-step"><span class="how-to-num">3</span> The group guesses which card. First correct guess wins the point.</div>
+    <div class="how-to-step"><span class="how-to-num">4</span> Tap the card to confirm — then rotate.</div>
+  </div>
   <div class="timer-bar">
     <button class="timer-btn" onclick="startTimer(30)">30s ⏱</button>
     <button class="timer-btn" onclick="startTimer(60)">60s ⏱</button>
@@ -830,37 +396,37 @@
   <button class="reset-btn" onclick="resetCards()">↺ reset cards</button>
 </div>
 
-<!-- PANEL 2 -->
 <div class="panel" id="panel-debate">
   <p class="section-label">Each round: read, discuss, then make at least one sentence using who / which or a participle clause</p>
+  <div class="how-to-box">
+    <div class="how-to-step"><span class="how-to-num">1</span> One person reads the statement aloud.</div>
+    <div class="how-to-step"><span class="how-to-num">2</span> Group discusses — agree, disagree, add examples. No time limit.</div>
+    <div class="how-to-step"><span class="how-to-num">3</span> Before moving on: <strong>everyone</strong> must say at least one sentence using <em>who</em>, <em>which</em>, or a participle clause.</div>
+    <div class="how-to-step"><span class="how-to-num">4</span> The grammar task at the bottom is the minimum. Try to go further.</div>
+  </div>
   <div id="debate-rounds"></div>
 </div>
 
-<!-- PANEL 3 -->
 <div class="panel" id="panel-shrink">
   <p class="section-label">Extension: only works when the action is visible or ongoing — tap the answer to check</p>
-  <div style="font-family:'Klee One',cursive; font-size:12px; color:var(--muted); margin-bottom:16px; padding:10px 14px; background:var(--card); border:2px solid var(--border); border-radius:12px; line-height:1.6;">
-    ✦ <strong style="color:var(--purple-light)">Use this when:</strong> the action is happening right now, or describes someone/something in the moment.<br>
-    ✦ <strong style="color:var(--purple-light)">Don't use this when:</strong> the clause describes a habit or permanent quality — keep <em>who / which</em> instead.
+  <div style="font-family:'Klee One',cursive; font-size:12px; color:var(--muted); margin-bottom:16px; padding:10px 14px; background:white; border:2px solid var(--border); border-radius:12px; line-height:1.6;">
+    ✦ <strong>Use this when:</strong> the action is happening right now, or describes someone/something in the moment.<br>
+    ✦ <strong>Don't use this when:</strong> the clause describes a habit or permanent quality — keep <em>who / which</em> instead.
   </div>
   <div id="shrink-pairs"></div>
 </div>
 
-<!-- PANEL 4 -->
 <div class="panel" id="panel-choose">
   <p class="section-label">Pick who or which — then discuss what YOU think about each statement</p>
   <div id="choose-items"></div>
 </div>
 
-<!-- PANEL 5 -->
 <div class="panel" id="panel-fixit">
   <p class="section-label">Each sentence has one mistake — find it, fix it, explain why</p>
   <div id="fixit-items"></div>
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────────────────────
-
 const describeCards = [
   { text: 'A person who posts only perfect photos of their life online', tag: 'who' },
   { text: 'An app which records everything you say to improve its AI', tag: 'which' },
@@ -877,38 +443,47 @@ const describeCards = [
 ];
 
 const debateRounds = [
-  { num: '1', title: 'The person who controls the algorithm controls the conversation.', prompt: 'Social media platforms decide what you see. Who benefits from this? Who loses?', task: 'Make a sentence: "A platform which ___ is ___." OR "The people controlling the algorithm are ___."' },
-  { num: '2', title: 'Would you rather have a friend who always agrees with you, or one who always challenges you?', prompt: 'Think about what you actually need from a friendship. Is honesty more important than comfort?', task: 'Describe your ideal friend using a relative clause OR a participle clause.' },
-  { num: '3', title: 'A rule which no one enforces is not really a rule.', prompt: 'Think of a rule at school, at home, or in society. Does it work? Who is supposed to enforce it?', task: 'Make a sentence: "A rule which ___ is ___." Try shrinking it: "A rule not enforced by ___ is ___."' },
-  { num: '4', title: 'The person who says the most is not always the person who knows the most.', prompt: 'In class, online, in politics — who gets heard? Who gets ignored? Is volume the same as authority?', task: 'Describe two types of people using relative clauses. Try one participle clause.' },
-  { num: '5', title: 'A country which closes its borders to refugees is choosing comfort over responsibility.', prompt: 'Is this a fair statement? Is there a difference between a country and its government? Who decides? — Counter: "A country which limits immigration protects social stability." Which argument is stronger?', task: 'Make a counterargument using "a country which ___" OR "people who argue that ___." At least 12 words.' },
-  { num: '6', title: 'Someone who only gets their news from one source is not really informed.', prompt: 'Where do you get your information? Does it matter if the source is biased, as long as you know it is?', task: 'Describe this person using a participle clause. Then describe the opposite person.' },
+  { num:'1', title:'The person who controls the algorithm controls the conversation.', prompt:'Social media platforms decide what you see. Who benefits from this? Who loses?', task:'Make a sentence: "A platform which ___ is ___." OR "The people controlling the algorithm are ___."' },
+  { num:'2', title:'Would you rather have a friend who always agrees with you, or one who always challenges you?', prompt:'Think about what you actually need from a friendship. Is honesty more important than comfort?', task:'Describe your ideal friend using a relative clause OR a participle clause.' },
+  { num:'3', title:'A rule which no one enforces is not really a rule.', prompt:'Think of a rule at school, at home, or in society. Does it work? Who is supposed to enforce it?', task:'Make a sentence: "A rule which ___ is ___." Try shrinking it: "A rule not enforced by ___ is ___."' },
+  { num:'4', title:'The person who says the most is not always the person who knows the most.', prompt:'In class, online, in politics — who gets heard? Who gets ignored? Is volume the same as authority?', task:'Describe two types of people using relative clauses. Try one participle clause.' },
+  { num:'5', title:'A country which closes its borders to refugees is choosing comfort over responsibility.', prompt:'Is this a fair statement? — Counter: "A country which limits immigration protects social stability." Which argument is stronger?', task:'Make a counterargument using "a country which ___" OR "people who argue that ___." At least 12 words.' },
+  { num:'6', title:'Someone who only gets their news from one source is not really informed.', prompt:'Where do you get your information? Does it matter if the source is biased, as long as you know it is?', task:'Describe this person using a participle clause. Then describe the opposite person.' },
 ];
 
 const shrinkPairs = [
-  { full: 'That is the video <u>which is going</u> viral right now.', short: 'That is the video going viral right now.' },
-  { full: 'She is the girl <u>who is standing</u> by the door.', short: 'She is the girl standing by the door.' },
-  { full: 'It is the type of content <u>which is making</u> people angry on purpose.', short: 'It is the type of content making people angry on purpose.' },
-  { full: 'That is the company <u>which is producing</u> electric cars in Prague.', short: 'That is the company producing electric cars in Prague.' },
-  { full: 'He is the person <u>who is wearing</u> the red cap.', short: 'He is the person wearing the red cap.' },
-  { full: 'It is a rule <u>which is stopping</u> students from having any privacy.', short: 'It is a rule stopping students from having any privacy.' },
+  { full:'That is the video <u>which is going</u> viral right now.', short:'That is the video going viral right now.' },
+  { full:'She is the girl <u>who is standing</u> by the door.', short:'She is the girl standing by the door.' },
+  { full:'It is the type of content <u>which is making</u> people angry on purpose.', short:'It is the type of content making people angry on purpose.' },
+  { full:'That is the company <u>which is producing</u> electric cars in Prague.', short:'That is the company producing electric cars in Prague.' },
+  { full:'He is the person <u>who is wearing</u> the red cap.', short:'He is the person wearing the red cap.' },
+  { full:'It is a rule <u>which is stopping</u> students from having any privacy.', short:'It is a rule stopping students from having any privacy.' },
 ];
 
 const chooseItems = [
-  { stem: 'Social media is a tool ___ gives everyone a voice.', answers: ['which'], discussion: 'Do you agree? Or does it only give a voice to some people?', production: 'Disagree with this statement. Write at least one sentence using who or which.' },
-  { stem: 'The person ___ gets the most likes is not always the smartest person in the room.', answers: ['who'], discussion: 'Is popularity the same as intelligence? When does this matter?', production: 'Convince your partner. Use who or which in a sentence of at least 12 words.' },
-  { stem: 'A school ___ bans phones is a school ___ does not trust its students.', answers: ['which', 'which'], discussion: 'Is banning phones about control or about learning? Both?', production: 'Write the strongest counterargument you can. Use which at least once.' },
-  { stem: 'Someone ___ changes their opinion when they learn new things is stronger, not weaker.', answers: ['who'], discussion: 'Is changing your mind a sign of intelligence? What makes people refuse to change?', production: 'Give a real example — from history, politics, or your own life. Use who in your sentence.' },
-  { stem: 'A government ___ ignores young people will eventually be replaced by young people.', answers: ['which'], discussion: 'Do you believe that? What would it take?', production: 'Write two sentences: one that agrees and one that disagrees. Use which in both.' },
+  { stem:'Social media is a tool ___ gives everyone a voice.', answers:['which'], discussion:'Do you agree? Or does it only give a voice to some people?', production:'Disagree with this statement. Write at least one sentence using who or which.' },
+  { stem:'The person ___ gets the most likes is not always the smartest person in the room.', answers:['who'], discussion:'Is popularity the same as intelligence? When does this matter?', production:'Convince your partner. Use who or which in a sentence of at least 12 words.' },
+  { stem:'A school ___ bans phones is a school ___ does not trust its students.', answers:['which','which'], discussion:'Is banning phones about control or about learning? Both?', production:'Write the strongest counterargument you can. Use which at least once.' },
+  { stem:'Someone ___ changes their opinion when they learn new things is stronger, not weaker.', answers:['who'], discussion:'Is changing your mind a sign of intelligence? What makes people refuse to change?', production:'Give a real example — from history, politics, or your own life. Use who in your sentence.' },
+  { stem:'A government ___ ignores young people will eventually be replaced by young people.', answers:['which'], discussion:'Do you believe that? What would it take?', production:'Write two sentences: one that agrees and one that disagrees. Use which in both.' },
 ];
 
-// ── RENDER: DESCRIBE ──────────────────────────────────────────────────────────
+const fixitItems = [
+  { before:'The boy <span class="fixit-error">which</span> won the race is my neighbour.', options:['who','which','whose'], correct:'who', explanation:'✓ Use WHO for people. WHICH is for things. → "The boy who won the race…"' },
+  { before:'That is the phone <span class="fixit-error">who</span> belongs to Max.', options:['who','which','where'], correct:'which', explanation:'✓ Use WHICH for things. WHO is for people. → "The phone which belongs to Max…"' },
+  { before:'She is the teacher <span class="fixit-error">which</span> gave us homework on Friday.', options:['who','which','whose'], correct:'who', explanation:'✓ Teachers are people — use WHO. → "The teacher who gave us homework…"' },
+  { before:'That is the app <span class="fixit-error">who</span> tracks how much you sleep.', options:['who','which','where'], correct:'which', explanation:'✓ Apps are things — use WHICH. → "The app which tracks how much you sleep…"' },
+  { before:'He is the politician <span class="fixit-error">which</span> nobody trusts anymore.', options:['who','which','whose'], correct:'who', explanation:'✓ Politicians are people — use WHO. → "The politician who nobody trusts…"' },
+  { before:'That is the rule <span class="fixit-error">who</span> everyone ignores.', options:['who','which','where'], correct:'which', explanation:'✓ Rules are things — use WHICH. → "The rule which everyone ignores…"' },
+  { before:'She is the student <span class="fixit-error">which</span> always asks the best questions.', options:['who','which','whose'], correct:'who', explanation:'✓ Students are people — use WHO. → "The student who always asks the best questions…"' },
+  { before:'This is the video <span class="fixit-error">who</span> everyone was talking about.', options:['who','which','where'], correct:'which', explanation:'✓ Videos are things — use WHICH. → "The video which everyone was talking about…"' },
+];
 
 function renderDescribe() {
   const deck = document.getElementById('describe-deck');
   deck.innerHTML = '';
   describeCards.forEach((c, i) => {
-    const num = String(i + 1).padStart(2, '0');
+    const num = String(i+1).padStart(2,'0');
     const div = document.createElement('div');
     div.className = 'card';
     div.innerHTML = `
@@ -931,8 +506,6 @@ function resetCards() {
   document.querySelectorAll('#describe-deck .card').forEach(c => c.classList.remove('revealed'));
 }
 
-// ── RENDER: DEBATE ────────────────────────────────────────────────────────────
-
 function renderDebate() {
   const cont = document.getElementById('debate-rounds');
   debateRounds.forEach(r => {
@@ -950,95 +523,50 @@ function renderDebate() {
   });
 }
 
-// ── RENDER: SHRINK ────────────────────────────────────────────────────────────
-
 function renderShrink() {
   const cont = document.getElementById('shrink-pairs');
   shrinkPairs.forEach(p => {
     const div = document.createElement('div');
     div.className = 'shrink-pair';
-
-    const answerWrap = document.createElement('div');
-    answerWrap.className = 'shrink-answer-wrap';
-
+    const wrap = document.createElement('div');
+    wrap.className = 'shrink-answer-wrap';
     const hint = document.createElement('div');
     hint.className = 'shrink-hint';
     hint.textContent = 'tap to reveal ✦';
-
     const answer = document.createElement('div');
     answer.className = 'shrink-answer';
     answer.textContent = p.short;
-    answer.addEventListener('click', () => {
-      answer.classList.add('revealed');
-      hint.classList.add('hidden');
-    });
-
-    answerWrap.appendChild(hint);
-    answerWrap.appendChild(answer);
-
+    answer.addEventListener('click', () => { answer.classList.add('revealed'); hint.classList.add('hidden'); });
+    wrap.appendChild(hint);
+    wrap.appendChild(answer);
     div.innerHTML = `<div class="shrink-original">${p.full}</div><div class="shrink-arrow">→</div>`;
-    div.appendChild(answerWrap);
+    div.appendChild(wrap);
     cont.appendChild(div);
   });
 }
-
-// ── RENDER: CHOOSE ────────────────────────────────────────────────────────────
 
 function renderChoose() {
   const cont = document.getElementById('choose-items');
   chooseItems.forEach((item, idx) => {
     const div = document.createElement('div');
     div.className = 'builder-zone';
-    const num = String(idx + 1).padStart(2, '0');
-
-    let blankIndex = 0;
-    const stemHTML = item.stem.replace(/___/g, () => {
-      const span = `<span class="blank" id="blank-${idx}-${blankIndex}">___</span>`;
-      blankIndex++;
-      return span;
-    });
-
-    const numDiv = document.createElement('div');
-    numDiv.className = 'card-number';
-    numDiv.textContent = '#' + num;
-
-    const stemDiv = document.createElement('div');
-    stemDiv.className = 'stem';
-    stemDiv.innerHTML = stemHTML;
-
-    const optRow = document.createElement('div');
-    optRow.className = 'options-row';
-
-    ['who', 'which'].forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'opt-btn';
-      btn.textContent = opt;
+    const num = String(idx+1).padStart(2,'0');
+    let bi = 0;
+    const stemHTML = item.stem.replace(/___/g, () => `<span class="blank" id="blank-${idx}-${bi++}">___</span>`);
+    const numDiv = document.createElement('div'); numDiv.className = 'card-number'; numDiv.textContent = '#'+num;
+    const stemDiv = document.createElement('div'); stemDiv.className = 'stem'; stemDiv.innerHTML = stemHTML;
+    const optRow = document.createElement('div'); optRow.className = 'options-row';
+    ['who','which'].forEach(opt => {
+      const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = opt;
       btn.addEventListener('click', () => checkAnswer(btn, opt, item, idx, optRow, div));
       optRow.appendChild(btn);
     });
-
-    const fb = document.createElement('div');
-    fb.className = 'feedback';
-    fb.id = 'fb-' + idx;
-
-    const prodPrompt = document.createElement('div');
-    prodPrompt.className = 'production-prompt';
-    prodPrompt.id = 'prod-' + idx;
-    prodPrompt.innerHTML = `
-      <div class="prod-q">🔮 Now say it: ${item.production}</div>
-      <textarea placeholder="Write your sentence here…"></textarea>
-    `;
-
-    const disc = document.createElement('div');
-    disc.className = 'discussion-note';
-    disc.textContent = item.discussion;
-
-    div.appendChild(numDiv);
-    div.appendChild(stemDiv);
-    div.appendChild(optRow);
-    div.appendChild(fb);
-    div.appendChild(prodPrompt);
-    div.appendChild(disc);
+    const fb = document.createElement('div'); fb.className = 'feedback'; fb.id = 'fb-'+idx;
+    const prod = document.createElement('div'); prod.className = 'production-prompt'; prod.id = 'prod-'+idx;
+    prod.innerHTML = `<div class="prod-q">🔮 Now say it: ${item.production}</div><textarea placeholder="Write your sentence here…"></textarea>`;
+    const disc = document.createElement('div'); disc.className = 'discussion-note'; disc.textContent = item.discussion;
+    div.appendChild(numDiv); div.appendChild(stemDiv); div.appendChild(optRow);
+    div.appendChild(fb); div.appendChild(prod); div.appendChild(disc);
     cont.appendChild(div);
   });
 }
@@ -1046,190 +574,63 @@ function renderChoose() {
 function checkAnswer(btn, chosen, item, idx, optRow, zone) {
   if (optRow.dataset.answered) return;
   const isCorrect = item.answers.includes(chosen);
-
   if (isCorrect) {
     optRow.dataset.answered = 'true';
     btn.classList.add('chosen-correct');
-    item.answers.forEach((ans, i) => {
-      const blankEl = document.getElementById(`blank-${idx}-${i}`);
-      if (blankEl) blankEl.textContent = ans;
-    });
-    const fb = document.getElementById('fb-' + idx);
-    fb.className = 'feedback show correct';
-    fb.textContent = '✓ correct ✦';
+    item.answers.forEach((ans, i) => { const el = document.getElementById(`blank-${idx}-${i}`); if(el) el.textContent = ans; });
+    const fb = document.getElementById('fb-'+idx); fb.className = 'feedback show correct'; fb.textContent = '✓ correct ✦';
     zone.classList.add('correct-flash');
-    const prod = document.getElementById('prod-' + idx);
-    if (prod) prod.classList.add('show');
+    const prod = document.getElementById('prod-'+idx); if(prod) prod.classList.add('show');
   } else {
     btn.classList.add('chosen-wrong');
-    const fb = document.getElementById('fb-' + idx);
-    fb.className = 'feedback show wrong';
-    fb.textContent = '✗ try again 💀';
-    setTimeout(() => {
-      btn.classList.remove('chosen-wrong');
-      fb.className = 'feedback';
-    }, 1000);
+    const fb = document.getElementById('fb-'+idx); fb.className = 'feedback show wrong'; fb.textContent = '✗ try again 💀';
+    setTimeout(() => { btn.classList.remove('chosen-wrong'); fb.className = 'feedback'; }, 1000);
   }
 }
-
-// ── TABS ──────────────────────────────────────────────────────────────────────
-
-function switchTab(e) {
-  const clicked = e.currentTarget;
-  const panelName = clicked.dataset.panel;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  clicked.classList.add('active');
-  document.getElementById('panel-' + panelName).classList.add('active');
-}
-
-// ── TIMER ─────────────────────────────────────────────────────────────────────
-
-let timerInterval = null;
-let timerSeconds = 0;
-
-function startTimer(secs) {
-  stopTimer();
-  timerSeconds = secs;
-  updateTimerDisplay();
-  timerInterval = setInterval(() => {
-    timerSeconds--;
-    updateTimerDisplay();
-    if (timerSeconds <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      const d = document.getElementById('timer-display');
-      d.textContent = 'TIME 🌙';
-      d.className = 'timer-display done';
-    }
-  }, 1000);
-}
-
-function stopTimer() {
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = null;
-  const d = document.getElementById('timer-display');
-  d.textContent = '—';
-  d.className = 'timer-display';
-}
-
-function updateTimerDisplay() {
-  const d = document.getElementById('timer-display');
-  d.textContent = timerSeconds + 's';
-  d.className = 'timer-display' + (timerSeconds <= 10 ? ' warn' : '');
-}
-
-// ── DATA: FIX IT ──────────────────────────────────────────────────────────────
-
-const fixitItems = [
-  {
-    before: 'The boy <span class="fixit-error">which</span> won the race is my neighbour.',
-    options: ['who', 'which', 'whose'],
-    correct: 'who',
-    explanation: '✓ Use WHO for people. WHICH is for things. → "The boy who won the race…"'
-  },
-  {
-    before: 'That is the phone <span class="fixit-error">who</span> belongs to Max.',
-    options: ['who', 'which', 'where'],
-    correct: 'which',
-    explanation: '✓ Use WHICH for things. WHO is for people. → "The phone which belongs to Max…"'
-  },
-  {
-    before: 'She is the teacher <span class="fixit-error">which</span> gave us homework on Friday.',
-    options: ['who', 'which', 'whose'],
-    correct: 'who',
-    explanation: '✓ Teachers are people — use WHO. → "The teacher who gave us homework…"'
-  },
-  {
-    before: 'That is the app <span class="fixit-error">who</span> tracks how much you sleep.',
-    options: ['who', 'which', 'where'],
-    correct: 'which',
-    explanation: '✓ Apps are things — use WHICH. → "The app which tracks how much you sleep…"'
-  },
-  {
-    before: 'He is the politician <span class="fixit-error">which</span> nobody trusts anymore.',
-    options: ['who', 'which', 'whose'],
-    correct: 'who',
-    explanation: '✓ Politicians are people — use WHO. → "The politician who nobody trusts…"'
-  },
-  {
-    before: 'That is the rule <span class="fixit-error">who</span> everyone ignores.',
-    options: ['who', 'which', 'where'],
-    correct: 'which',
-    explanation: '✓ Rules are things — use WHICH. → "The rule which everyone ignores…"'
-  },
-  {
-    before: 'She is the student <span class="fixit-error">which</span> always asks the best questions.',
-    options: ['who', 'which', 'whose'],
-    correct: 'who',
-    explanation: '✓ Students are people — use WHO. → "The student who always asks the best questions…"'
-  },
-  {
-    before: 'This is the video <span class="fixit-error">who</span> everyone was talking about.',
-    options: ['who', 'which', 'where'],
-    correct: 'which',
-    explanation: '✓ Videos are things — use WHICH. → "The video which everyone was talking about…"'
-  },
-];
-
-// ── RENDER: FIX IT ────────────────────────────────────────────────────────────
 
 function renderFixit() {
   const cont = document.getElementById('fixit-items');
   fixitItems.forEach((item, idx) => {
-    const div = document.createElement('div');
-    div.className = 'fixit-item';
-    const num = String(idx + 1).padStart(2, '0');
-
-    const numDiv = document.createElement('div');
-    numDiv.className = 'card-number';
-    numDiv.textContent = '#' + num;
-
-    const sentence = document.createElement('div');
-    sentence.className = 'fixit-sentence';
-    sentence.innerHTML = item.before;
-
-    const optRow = document.createElement('div');
-    optRow.className = 'fixit-options';
-
-    const expl = document.createElement('div');
-    expl.className = 'fixit-explanation';
-    expl.id = 'fixit-expl-' + idx;
-    expl.textContent = item.explanation;
-
+    const div = document.createElement('div'); div.className = 'fixit-item';
+    const num = String(idx+1).padStart(2,'0');
+    const numDiv = document.createElement('div'); numDiv.className = 'card-number'; numDiv.textContent = '#'+num;
+    const sentence = document.createElement('div'); sentence.className = 'fixit-sentence'; sentence.innerHTML = item.before;
+    const optRow = document.createElement('div'); optRow.className = 'fixit-options';
+    const expl = document.createElement('div'); expl.className = 'fixit-explanation'; expl.id = 'fixit-expl-'+idx; expl.textContent = item.explanation;
     item.options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'fixit-btn';
-      btn.textContent = opt;
+      const btn = document.createElement('button'); btn.className = 'fixit-btn'; btn.textContent = opt;
       btn.addEventListener('click', () => {
         if (optRow.dataset.answered) return;
-        if (opt === item.correct) {
-          optRow.dataset.answered = 'true';
-          btn.classList.add('correct');
-          expl.classList.add('show');
-        } else {
-          btn.classList.add('wrong');
-          setTimeout(() => btn.classList.remove('wrong'), 600);
-        }
+        if (opt === item.correct) { optRow.dataset.answered = 'true'; btn.classList.add('correct'); expl.classList.add('show'); }
+        else { btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 600); }
       });
       optRow.appendChild(btn);
     });
-
-    div.appendChild(numDiv);
-    div.appendChild(sentence);
-    div.appendChild(optRow);
-    div.appendChild(expl);
+    div.appendChild(numDiv); div.appendChild(sentence); div.appendChild(optRow); div.appendChild(expl);
     cont.appendChild(div);
   });
 }
 
-// ── INIT ──────────────────────────────────────────────────────────────────────
+function switchTab(e) {
+  const clicked = e.currentTarget;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  clicked.classList.add('active');
+  document.getElementById('panel-'+clicked.dataset.panel).classList.add('active');
+}
 
-renderDescribe();
-renderDebate();
-renderShrink();
-renderChoose();
-renderFixit();
+let timerInterval = null, timerSeconds = 0;
+function startTimer(secs) {
+  stopTimer(); timerSeconds = secs; updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--; updateTimerDisplay();
+    if (timerSeconds <= 0) { clearInterval(timerInterval); timerInterval = null; const d = document.getElementById('timer-display'); d.textContent = 'TIME 🌙'; d.className = 'timer-display done'; }
+  }, 1000);
+}
+function stopTimer() { if(timerInterval) clearInterval(timerInterval); timerInterval = null; const d = document.getElementById('timer-display'); d.textContent = '—'; d.className = 'timer-display'; }
+function updateTimerDisplay() { const d = document.getElementById('timer-display'); d.textContent = timerSeconds+'s'; d.className = 'timer-display'+(timerSeconds<=10?' warn':''); }
+
+renderDescribe(); renderDebate(); renderShrink(); renderChoose(); renderFixit();
 </script>
 </body>
 </html>
